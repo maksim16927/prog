@@ -1,0 +1,36 @@
+.auth-wrap {
+  padding: 50px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.auth-card {
+  max-width: 420px;
+  width: 100%;
+  padding: 26px;
+}
+.auth-card h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.auth-card .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 18px;
+  padding: 4px;
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.tab {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  padding: 9px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  flex: 1;
+  font-size: 13px;
+}
+.tab.active { background: var(--bg-3); color: var(--text); }
+.form { display: none; }
+.form.active { display: block; }

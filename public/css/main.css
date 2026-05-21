@@ -1,0 +1,150 @@
+:root {
+  --bg-0: #1e1e1e;
+  --bg-1: #262626;
+  --bg-2: #2c2c2c;
+  --bg-3: #353535;
+  --border: #3d3d3d;
+  --text: #f1f1f1;
+  --muted: #a8a8a8;
+  --accent: #c45353;
+  --accent-hover: #d76060;
+  --ok: #5fb878;
+  --danger: #d96363;
+  --radius: 10px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; min-height: 100%; }
+body {
+  background: var(--bg-0);
+  color: var(--text);
+  font-family: "Inter", -apple-system, "Segoe UI", system-ui, Arial, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button, input, textarea, select { font-family: inherit; }
+
+.container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background .15s ease, border-color .15s ease;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--bg-3); color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover { background: #404040; }
+.btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-ghost:hover { background: var(--bg-2); }
+.btn-danger { background: transparent; border: 1px solid #5a3030; color: #e09090; }
+.btn-danger:hover { background: #3a2424; }
+.btn-wide { padding: 12px 20px; font-size: 15px; }
+.btn-sm { padding: 7px 12px; font-size: 13px; }
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-3);
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+/* Cards */
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  transition: border-color .15s ease;
+}
+.card.hover:hover { border-color: #555; }
+
+.grid { display: grid; gap: 18px; }
+
+.page-title { padding: 30px 0 6px; }
+.page-title h1 { font-size: 28px; font-weight: 700; }
+.page-subtitle { color: var(--muted); margin-top: 4px; font-size: 14px; }
+
+/* Forms */
+.field { margin-bottom: 14px; }
+.field label { display: block; color: var(--muted); margin-bottom: 6px; font-size: 13px; }
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-1);
+  color: var(--text);
+  font-size: 14px;
+}
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.field textarea { min-height: 84px; resize: vertical; }
+
+.alert { padding: 10px 12px; border-radius: 8px; font-size: 13px; margin: 10px 0; }
+.alert-error { color: #ffb4b4; background: rgba(217,99,99,.1); border: 1px solid rgba(217,99,99,.3); }
+.alert-success { color: #b9f3d2; background: rgba(95,184,120,.08); border: 1px solid rgba(95,184,120,.3); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: 20px; bottom: 20px;
+  z-index: 9999;
+  background: var(--bg-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  border-radius: 8px;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform .2s ease, opacity .2s ease;
+  pointer-events: none;
+  max-width: 320px;
+  font-size: 14px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { border-color: rgba(95,184,120,.4); }
+.toast.error { border-color: rgba(217,99,99,.4); }
+
+/* Footer */
+.site-footer {
+  margin-top: 50px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Util */
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.muted { color: var(--muted); }
+.price { font-weight: 700; font-size: 17px; }
+
+@media (max-width: 768px) {
+  .container { padding: 0 14px; }
+  .page-title h1 { font-size: 23px; }
+}
